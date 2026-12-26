@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Frontend and build output
+build/
+dist/
+
+# Rust / Tauri build output
+target/
+src-tauri/target/
+src-tauri/gen/
+
+# Compiled installers, binaries, and archives
+*.exe
+*.msi
+*.zip
+*.7z
+
+# Local model files (downloaded on demand, never committed)
+*.onnx
+models/
+# Keep the bundled background-removal model used by `include_bytes!`
+!src-tauri/resources/u2netp.onnx
+
+# Environment, keys, certificates, logs, and local state
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.log
+*.sqlite
+*.sqlite3
+*.db
+settings.json
+macros.json
+scratchpad.txt
+
+# Python tooling (if any helper scripts are added)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

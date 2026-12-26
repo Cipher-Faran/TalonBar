@@ -1,0 +1,59 @@
+[package]
+name = "talonbar"
+version = "0.1.0"
+description = "TalonBar - ultra-light floating productivity bar for Windows"
+authors = ["TalonBar"]
+edition = "2021"
+
+[lib]
+name = "talonbar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-global-shortcut = "2"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Telemetry
+sysinfo = "0.32"
+
+# Offline file & image converter
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "ico", "gif", "tiff"] }
+webp = "0.3"
+lopdf = "0.34"
+pdfium-render = "0.8"
+flate2 = "1"
+tar = "0.4"
+
+# Offline AI background remover (ONNX Runtime, pinned for API stability)
+ort = "=2.0.0-rc.10"
+
+# Networking (public IP + on-demand model / renderer downloads)
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+local-ip-address = "0.6"
+base64 = "0.22"
+
+# Launcher index
+walkdir = "2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+# Task Manager style CPU counter (% Processor Utility) on Windows.
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Performance"] }
+
+[features]
+# Production builds embed the frontend in the exe instead of loading localhost:1420.
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
