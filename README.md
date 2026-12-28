@@ -156,3 +156,10 @@ If running the portable zip, delete the extracted folder. To remove saved prefer
 ## Security & License
 
 See [SECURITY.md](SECURITY.md) for verification steps, privacy notes, and vulnerability reporting. Released under the [MIT License](LICENSE).
+
+## More Open-Source Tools by Cipher-Faran
+
+- **[GapWhisper](https://github.com/Cipher-Faran/GapWhisper)** — Air-gapped acoustic data-transfer desktop utility (X25519 + AES-256-GCM over ultrasonic/audible sound)
+- **[ZyphClip](https://github.com/Cipher-Faran/ZyphClip)** — Lightweight Rust & Tauri desktop clipboard manager with privacy vault & tracking-link warnings
+- **[Vivex](https://github.com/Cipher-Faran/Vivex)** — Low-end-friendly university viva preparation studio with offline mode & dual-API question generation
+- **[TalonBar](https://github.com/Cipher-Faran/TalonBar)** — Fast, minimalist desktop utility & quick-action bar for low-resource Windows workflows
